@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090E1A">
+  <title>Skymone – Android APK Download &amp; Updates</title>
+  <style>
+    :root {
+      --canvas: #090E1A;
+      --surface: #121B2E;
+      --surface-raised: #1A2640;
+      --surface-sunken: #0B1221;
+      --content-primary: #F0F4FA;
+      --content-secondary: #9AA8C7;
+      --accent-primary: #E5B869;
+      --accent-on: #090E1A;
+      --accent-secondary: #7AA2F7;
+      --border-subtle: rgba(122, 162, 247, 0.16);
+      --border-accent: rgba(229, 184, 105, 0.45);
+      --status-good: #5CE0A8;
+      --status-warn: #E5B869;
+      --status-err: #F87171;
+      --radius-s: 8px;
+      --radius-m: 12px;
+      --radius-l: 16px;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="red"] {
+      --canvas: #000000;
+      --surface: #000000;
+      --surface-raised: #0D0000;
+      --surface-sunken: #000000;
+      --content-primary: #FF0000;
+      --content-secondary: #D90000;
+      --accent-primary: #FF0000;
+      --accent-on: #000000;
+      --accent-secondary: #B30000;
+      --border-subtle: #4D0000;
+      --border-accent: rgba(255, 0, 0, 0.65);
+      --status-good: #FF0000;
+      --status-warn: #FF0000;
+      --status-err: #FF0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--canvas);
+      color: var(--content-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-m);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-accent);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--content-secondary);
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      color: var(--content-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-l);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card.accent {
+      border-color: var(--border-accent);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-subtle);
+      color: var(--content-secondary);
+    }
+
+    .chip.ok {
+      border-color: var(--status-good);
+      color: var(--status-good);
+    }
+
+    .chip.warn {
+      border-color: var(--status-warn);
+      color: var(--status-warn);
+    }
+
+    .chip.err {
+      border-color: var(--status-err);
+      color: var(--status-err);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-box {
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-m);
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--content-secondary);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .release-notes {
+      font-size: 14px;
+      color: var(--content-secondary);
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-m);
+      padding: 12px;
+      white-space: pre-line;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-m);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled="true"] {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-on);
+      flex: 1 1 220px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-raised);
+      color: var(--content-primary);
+      border-color: var(--border-subtle);
+      flex: 0 1 auto;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-s);
+      padding: 8px 10px;
+    }
+
+    .code-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--content-primary);
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+
+    .copy-btn {
+      background: var(--surface-raised);
+      color: var(--content-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-s);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--border-accent);
+    }
+
+    .update-check-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .update-check-row input {
+      background: var(--surface-sunken);
+      color: var(--content-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-s);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      width: 150px;
+    }
+
+    .update-check-row input:focus {
+      outline: none;
+      border-color: var(--border-accent);
+    }
+
+    .status-msg {
+      font-size: 13px;
+      color: var(--content-secondary);
+    }
+
+    .status-msg.ok {
+      color: var(--status-good);
+    }
+
+    .status-msg.warn {
+      color: var(--status-warn);
+    }
+
+    .status-msg.err {
+      color: var(--status-err);
+    }
+
+    ol.steps {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--content-secondary);
+    }
+
+    ol.steps strong {
+      color: var(--content-primary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--content-secondary);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="star-badge" aria-hidden="true">★</div>
+        <div>
+          <h1>Skymone</h1>
+          <p>Offline-first Astronomie-App für Android</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">●</span> Rotlicht
+      </button>
+    </header>
+
+    <section class="card accent" aria-labelledby="download-heading">
+      <div class="card-header">
+        <h2 id="download-heading" class="card-title">Aktuelle Android-Version</h2>
+        <span id="statusChip" class="chip">Lade Manifest …</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Version</div>
+          <div id="versionName" class="meta-value">–</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Build (versionCode)</div>
+          <div id="versionCode" class="meta-value">–</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Veröffentlicht</div>
+          <div id="publishedAt" class="meta-value">–</div>
+        </div>
+      </div>
+
+      <div id="releaseNotes" class="release-notes" hidden></div>
+
+      <div class="actions">
+        <a id="downloadBtn" class="btn btn-primary" href="#" aria-disabled="true" download>
+          APK herunterladen
+        </a>
+        <button id="refreshBtn" class="btn btn-secondary" type="button">
+          Auf Updates prüfen
+        </button>
+      </div>
+
+      <div id="shaBlock" hidden>
+        <div class="meta-label" style="margin-bottom: 4px;">SHA-256 Prüfsumme</div>
+        <div class="code-row">
+          <code id="sha256Value"></code>
+          <button class="copy-btn" type="button" data-copy="sha256Value">Kopieren</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="check-heading">
+      <div class="card-header">
+        <h2 id="check-heading" class="card-title">Installierte Version vergleichen</h2>
+      </div>
+      <p class="status-msg">
+        Trage deinen installierten Build (<code>versionCode</code> aus <strong>Einstellungen → Updates</strong>) ein, um direkt im Browser zu prüfen, ob ein Update bereitsteht.
+      </p>
+      <div class="update-check-row">
+        <label for="installedCode" class="meta-label" style="margin:0;">Installierter Build:</label>
+        <input id="installedCode" type="number" min="1" step="1" placeholder="z. B. 1">
+        <button id="compareBtn" class="btn btn-secondary" type="button" style="padding: 9px 14px; font-size: 14px;">
+          Vergleichen
+        </button>
+      </div>
+      <p id="compareResult" class="status-msg" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="install-heading">
+      <h2 id="install-heading" class="card-title">Installation &amp; automatische Updates</h2>
+      <ol class="steps">
+        <li>Oben auf <strong>APK herunterladen</strong> tippen und die Datei öffnen.</li>
+        <li>Falls Android fragt, einmalig <strong>„Aus dieser Quelle installieren“</strong> erlauben.</li>
+        <li>Künftige Updates prüft Skymone automatisch über diese Update-URL (in der App unter <strong>Menü → Einstellungen → Updates</strong>):</li>
+      </ol>
+      <div class="code-row">
+        <code id="manifestUrl"></code>
+        <button class="copy-btn" type="button" data-copy="manifestUrl">Kopieren</button>
+      </div>
+    </section>
+
+    <footer>
+      Skymone · Android 9+ (API 28) · Signierte Release-APK über GitHub Pages
+    </footer>
+  </main>
+
+  <script>
+    const MANIFEST_PATH = "./version.json";
+    const manifestFullUrl = new URL(MANIFEST_PATH, window.location.href).href;
+    document.getElementById("manifestUrl").textContent = manifestFullUrl;
+
+    const els = {
+      statusChip: document.getElementById("statusChip"),
+      versionName: document.getElementById("versionName"),
+      versionCode: document.getElementById("versionCode"),
+      publishedAt: document.getElementById("publishedAt"),
+      releaseNotes: document.getElementById("releaseNotes"),
+      downloadBtn: document.getElementById("downloadBtn"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      shaBlock: document.getElementById("shaBlock"),
+      sha256Value: document.getElementById("sha256Value"),
+      installedCode: document.getElementById("installedCode"),
+      compareBtn: document.getElementById("compareBtn"),
+      compareResult: document.getElementById("compareResult"),
+      themeToggle: document.getElementById("themeToggle"),
+    };
+
+    let currentManifest = null;
+
+    // Gespeicherten Build laden
+    const savedCode = localStorage.getItem("skymone_installed_code");
+    if (savedCode) els.installedCode.value = savedCode;
+
+    // Rotlicht-Toggle
+    const applyTheme = (red) => {
+      document.documentElement.dataset.theme = red ? "red" : "night";
+      els.themeToggle.setAttribute("aria-pressed", String(red));
+      els.themeToggle.innerHTML = red
+        ? '<span aria-hidden="true">☀</span> Nachthimmel'
+        : '<span aria-hidden="true">●</span> Rotlicht';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", red ? "#000000" : "#090E1A");
+      localStorage.setItem("skymone_theme", red ? "red" : "night");
+    };
+    applyTheme(localStorage.getItem("skymone_theme") === "red");
+    els.themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme !== "red");
+    });
+
+    function formatDate(iso) {
+      if (!iso) return "–";
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+      return m ? `${m[3]}.${m[2]}.${m[1]}` : iso;
+    }
+
+    function setChip(text, cls) {
+      els.statusChip.textContent = text;
+      els.statusChip.className = "chip" + (cls ? ` ${cls}` : "");
+    }
+
+    function runCompare() {
+      const raw = els.installedCode.value.trim();
+      if (!raw || !currentManifest) {
+        els.compareResult.textContent = "";
+        els.compareResult.className = "status-msg";
+        return;
+      }
+      const installed = Number.parseInt(raw, 10);
+      if (!Number.isFinite(installed) || installed < 1) {
+        els.compareResult.textContent = "Bitte eine gültige Build-Nummer (≥ 1) eingeben.";
+        els.compareResult.className = "status-msg err";
+        return;
+      }
+      localStorage.setItem("skymone_installed_code", String(installed));
+
+      if (currentManifest.versionCode > installed) {
+        els.compareResult.textContent =
+          `Update verfügbar: Build ${installed} → Version ${currentManifest.versionName} (Build ${currentManifest.versionCode}).`;
+        els.compareResult.className = "status-msg warn";
+      } else {
+        els.compareResult.textContent =
+          `Aktuell: Installierter Build ${installed} ist auf dem neuesten Stand (Server: ${currentManifest.versionName}, Build ${currentManifest.versionCode}).`;
+        els.compareResult.className = "status-msg ok";
+      }
+    }
+
+    async function loadManifest(manual = false) {
+      setChip(manual ? "Prüfe …" : "Lade Manifest …", "");
+      els.refreshBtn.disabled = true;
+      try {
+        const res = await fetch(`${MANIFEST_PATH}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || typeof data.versionCode !== "number" || !data.versionName || !data.apkUrl) {
+          throw new Error("Ungültiges Manifest-Format");
+        }
+        currentManifest = data;
+
+        els.versionName.textContent = `v${data.versionName}`;
+        els.versionCode.textContent = String(data.versionCode);
+        els.publishedAt.textContent = formatDate(data.publishedAt);
+
+        if (data.releaseNotes && data.releaseNotes.trim()) {
+          els.releaseNotes.textContent = data.releaseNotes.trim();
+          els.releaseNotes.hidden = false;
+        } else {
+          els.releaseNotes.hidden = true;
+        }
+
+        const isPlaceholder = data.apkUrl === "#" || data.apkUrl.includes("PENDING");
+        if (isPlaceholder) {
+          els.downloadBtn.setAttribute("aria-disabled", "true");
+          els.downloadBtn.href = "#";
+          els.downloadBtn.textContent = "Noch keine APK veröffentlicht";
+          setChip("Wartet auf ersten CI-Build", "warn");
+        } else {
+          els.downloadBtn.href = data.apkUrl;
+          els.downloadBtn.removeAttribute("aria-disabled");
+          els.downloadBtn.textContent = `APK herunterladen (v${data.versionName})`;
+          setChip(manual ? "Geprüft · Aktuell" : "Bereit zum Download", "ok");
+        }
+
+        if (data.sha256 && /^[a-fA-F0-9]{64}$/.test(data.sha256.trim())) {
+          els.sha256Value.textContent = data.sha256.trim();
+          els.shaBlock.hidden = false;
+        } else {
+          els.shaBlock.hidden = true;
+        }
+
+        runCompare();
+      } catch (err) {
+        currentManifest = null;
+        setChip("Manifest nicht erreichbar", "err");
+        els.downloadBtn.setAttribute("aria-disabled", "true");
+        els.downloadBtn.href = "#";
+        els.releaseNotes.textContent =
+          `Update-Manifest konnte nicht geladen werden (${err.message}). Sobald der erste Release-Build über GitHub Actions gelaufen ist, erscheint hier der Download.`;
+        els.releaseNotes.hidden = false;
+      } finally {
+        els.refreshBtn.disabled = false;
+      }
+    }
+
+    els.refreshBtn.addEventListener("click", () => loadManifest(true));
+    els.compareBtn.addEventListener("click", runCompare);
+    els.installedCode.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runCompare();
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          const orig = btn.textContent;
+          btn.textContent = "Kopiert";
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        } catch {
+          // Fallback: Text selektieren
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      });
+    });
+
+    loadManifest(false);
+  </script>
+</body>
+</html>
