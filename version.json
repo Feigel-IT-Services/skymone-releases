@@ -1,0 +1,8 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "apkUrl": "https://github.com/Feigel-IT-Services/skymone-releases/releases/download/v1.1.0/skymone-latest.apk",
+  "sha256": "7b20386bb3a39a99435c7800ac573c852ce7a188b7b0c5d70f8c533c0435496d",
+  "publishedAt": "2026-12-22",
+  "releaseNotes": "Version 1.1.0: Neue Offline-Sprachausgabe, überarbeiteter Mondatlas mit NASA-LRO/LOLA-Daten und Kraterkatalog, alle 88 Sternbilder auf der Sternkarte, 28 neue Katalogobjekte mit Sternatlas-Bildern, 3D-Modelle im Glossar, Jahres-Ereignisse bis Ende 2028 sowie Korrekturen für Ortszeitzonen und Standort-Koordinaten."
+}
