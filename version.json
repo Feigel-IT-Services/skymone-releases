@@ -1,0 +1,8 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://feigel-it-services.github.io/skymone-releases/skymone-latest.apk",
+  "sha256": "72c9cd3d21b2715fb82c038230576c1acbad680a64d504f762f879007659549b",
+  "publishedAt": "2026-12-22",
+  "releaseNotes": "feat(ui): merge Moon Atlas, COBS comets, Night Briefing & Tonight UI from skymone-app"
+}
